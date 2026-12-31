@@ -66,9 +66,6 @@ It serves two kinds of users: the **reception**, which manages clients, animals 
   <a href="preview/demo.mp4">Click here to watch/download the video demo »</a>
 </div>
 
-> [!NOTE]
-> The interface is in Portuguese. The project was revised after the course: the database scripts were rebuilt from the application, and several errors and security problems were corrected. All the people and animals shown are invented.
-
 ### Built With
 
 * ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
