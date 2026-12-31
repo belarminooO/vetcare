@@ -81,8 +81,8 @@ import="animal.Animal" %>
               Ascendência (Pais)
             </div>
             <strong
-              ><%= (a.getFiliacao() != null && !a.getFiliacao().isEmpty() ?
-              a.getFiliacao() : "Não Registada") %></strong
+              ><%= util.Html.escape((a.getFiliacao() != null && !a.getFiliacao().isEmpty() ?
+              a.getFiliacao() : "Não Registada")) %></strong
             >
           </div>
 
@@ -113,9 +113,9 @@ import="animal.Animal" %>
             >
               Paciente
             </div>
-            <h3 style="margin: 0; color: #333"><%= a.getNome() %></h3>
+            <h3 style="margin: 0; color: #333"><%= util.Html.escape(a.getNome()) %></h3>
             <div style="margin-top: 5px; color: #666">
-              <%= a.getRaca() %> - <%= a.getSexo() %>
+              <%= util.Html.escape(a.getRaca()) %> - <%= util.Html.escape(a.getSexo()) %>
             </div>
           </div>
         </div>

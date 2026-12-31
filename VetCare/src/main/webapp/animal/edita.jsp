@@ -30,14 +30,14 @@
         <% String msg = (String) session.getAttribute("msg");
            if(msg != null) { session.removeAttribute("msg"); %>
             <div class="badge" style="background:#d4edda; color:#155724; padding:10px; margin-bottom:15px; display:block; width:100%; border:1px solid #c3e6cb;">
-               <%= msg %>
+               <%= util.Html.escape(msg) %>
             </div>
         <% } %>
 
         <% String msgErr = (String) session.getAttribute("msgErr");
            if(msgErr != null) { session.removeAttribute("msgErr"); %>
             <div class="badge" style="background:#f8d7da; color:#721c24; padding:10px; margin-bottom:15px; display:block; width:100%; border:1px solid #f5c6cb;">
-               <%= msgErr %>
+               <%= util.Html.escape(msgErr) %>
             </div>
         <% } %>
 
@@ -49,13 +49,13 @@
             %>
             <form action="animais" method="post" enctype="multipart/form-data">
                 <%--  CHAVE PRIMÁRIA: Se estiver vazia, o Servlet interpreta como um 'INSERT' --%>
-                <input type="hidden" name="IDAnimal" value="<%= (a!=null && a.getIdAnimal()!=null) ? a.getIdAnimal() : "" %>">
+                <input type="hidden" name="IDAnimal" value="<%= util.Html.escape((a!=null && a.getIdAnimal()!=null) ? a.getIdAnimal() : "") %>">
 
                 <p><small style="color: red;">* Campos Obrigatórios</small></p>
 
                 <div style="margin-bottom:15px;">
                     <label>Nome: <span style="color:red;">*</span></label>
-                    <input type="text" name="Nome" required style="width:100%" value="<%= (a!=null && a.getNome()!=null) ? a.getNome() : "" %>">
+                    <input type="text" name="Nome" required style="width:100%" value="<%= util.Html.escape((a!=null && a.getNome()!=null) ? a.getNome() : "") %>">
                 </div>
 
                 <div style="margin-bottom:15px;">
@@ -66,14 +66,14 @@
                         if(especies!=null) for(Catalogo c : especies) {
                             boolean sel = (a!=null && c.getNomeComum().equals(a.getCatalogoNomeComum()));
                         %>
-                        <option value="<%= c.getNomeComum() %>" <%= sel ? "selected" : "" %>><%= c.getNomeComum() %></option>
+                        <option value="<%= util.Html.escape(c.getNomeComum()) %>" <%= sel ? "selected" : "" %>><%= util.Html.escape(c.getNomeComum()) %></option>
                         <% } %>
                     </select>
                 </div>
 
                  <div style="margin-bottom:15px;">
                     <label>Raça: <span style="color:red;">*</span></label>
-                    <input type="text" name="Raca" required style="width:100%" value="<%= (a!=null && a.getRaca()!=null) ? a.getRaca() : "" %>">
+                    <input type="text" name="Raca" required style="width:100%" value="<%= util.Html.escape((a!=null && a.getRaca()!=null) ? a.getRaca() : "") %>">
                 </div>
 
                  <div style="margin-bottom:15px;">
@@ -92,7 +92,7 @@
                         if(clientes!=null) for(Cliente cli : clientes) {
                             boolean sel = (a!=null && cli.getNif().equals(a.getClienteNif()));
                         %>
-                        <option value="<%= cli.getNif() %>" <%= sel ? "selected" : "" %>><%= cli.getNomeCompleto() %> (<%= cli.getNif() %>)</option>
+                        <option value="<%= util.Html.escape(cli.getNif()) %>" <%= sel ? "selected" : "" %>><%= util.Html.escape(cli.getNomeCompleto()) %> (<%= util.Html.escape(cli.getNif()) %>)</option>
                         <% } %>
                     </select>
                 </div>
@@ -100,17 +100,17 @@
                 <div style="display: flex; gap: 10px; margin-bottom: 15px;">
                     <div style="flex: 1;">
                         <label>Data Nascimento: <span style="color:red;">*</span></label>
-                        <input type="date" name="DataNascimento" required style="width:100%" value="<%= (a!=null && a.getDataNascimento()!=null) ? a.getDataNascimento().toString() : "" %>">
+                        <input type="date" name="DataNascimento" required style="width:100%" value="<%= util.Html.escape((a!=null && a.getDataNascimento()!=null) ? a.getDataNascimento().toString() : "") %>">
                     </div>
                     <div style="flex: 1;">
                         <label>Peso Atual (kg): <span style="color:red;">*</span></label>
-                        <input type="number" step="0.01" name="PesoAtual" required style="width:100%" value="<%= (a!=null && a.getPesoAtual()!=null) ? a.getPesoAtual() : "" %>">
+                        <input type="number" step="0.01" name="PesoAtual" required style="width:100%" value="<%= util.Html.escape((a!=null && a.getPesoAtual()!=null) ? a.getPesoAtual() : "") %>">
                     </div>
                 </div>
 
                 <div style="margin-bottom:15px;">
                     <label>Filiação (Pai/Mãe):</label>
-                    <input type="text" name="Filiacao" style="width:100%" value="<%= (a!=null && a.getFiliacao()!=null) ? a.getFiliacao() : "" %>">
+                    <input type="text" name="Filiacao" style="width:100%" value="<%= util.Html.escape((a!=null && a.getFiliacao()!=null) ? a.getFiliacao() : "") %>">
                 </div>
 
                 <div style="margin-bottom:15px;">
@@ -124,22 +124,22 @@
 
                 <div style="margin-bottom:15px;">
                     <label>Alergias:</label>
-                    <input type="text" name="Alergias" style="width:100%" value="<%= (a!=null && a.getAlergias()!=null) ? a.getAlergias() : "" %>">
+                    <input type="text" name="Alergias" style="width:100%" value="<%= util.Html.escape((a!=null && a.getAlergias()!=null) ? a.getAlergias() : "") %>">
                 </div>
 
                 <div style="margin-bottom:15px;">
                     <label>Cores: <span style="color:red;">*</span></label>
-                    <input type="text" name="Cores" style="width:100%" required value="<%= (a!=null && a.getCores()!=null) ? a.getCores() : "" %>">
+                    <input type="text" name="Cores" style="width:100%" required value="<%= util.Html.escape((a!=null && a.getCores()!=null) ? a.getCores() : "") %>">
                 </div>
 
                 <div style="margin-bottom:15px;">
                     <label>Características Distintivas:</label>
-                    <textarea name="CaracteristicasDistintivas" style="width:100%; height: 60px;"><%= (a!=null && a.getCaracteristicasDistintivas()!=null) ? a.getCaracteristicasDistintivas() : "" %></textarea>
+                    <textarea name="CaracteristicasDistintivas" style="width:100%; height: 60px;"><%= util.Html.escape((a!=null && a.getCaracteristicasDistintivas()!=null) ? a.getCaracteristicasDistintivas() : "") %></textarea>
                 </div>
 
                 <div style="margin-bottom:15px;">
                     <label>Número Transponder (Microchip):</label>
-                    <input type="text" name="NumeroTransponder" style="width:100%" value="<%= (a!=null && a.getNumeroTransponder()!=null) ? a.getNumeroTransponder() : "" %>">
+                    <input type="text" name="NumeroTransponder" style="width:100%" value="<%= util.Html.escape((a!=null && a.getNumeroTransponder()!=null) ? a.getNumeroTransponder() : "") %>">
                 </div>
 
                 <div style="margin-bottom:15px;">
@@ -148,7 +148,7 @@
                         <% String base64 = (a != null) ? a.getFotografiaBase64() : null;
                            if (base64 != null) { %>
                             <div style="text-align: center;">
-                                <img src="<%= base64 %>" 
+                                <img src="<%= util.Html.escape(base64) %>" 
                                      alt="Foto atual" style="width: 100px; height: 100px; object-fit: cover; border-radius: 4px; border: 1px solid #ddd;">
                                 <br><small>Foto atual</small>
                             </div>
@@ -162,7 +162,7 @@
 
                 <button type="submit" class="btn btn-primary">Gravar</button>
                 <% if(a!=null && a.getIdAnimal()!=null) { %>
-                    <a href="agendamentos?p=new&idAnimal=<%= a.getIdAnimal() %>&idCliente=<%= a.getClienteNif() %>" class="btn btn-info">Marcar Agendamento</a>
+                    <a href="agendamentos?p=new&idAnimal=<%= util.Html.escape(a.getIdAnimal()) %>&idCliente=<%= util.Html.escape(a.getClienteNif()) %>" class="btn btn-info">Marcar Agendamento</a>
                 <% } %>
                 <a href="animais" class="btn btn-secondary">Cancelar</a>
             </form>

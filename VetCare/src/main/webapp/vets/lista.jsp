@@ -50,10 +50,10 @@
                         for (Veterinario v : lista) {
                     %>
                     <tr>
-                        <td><%= v.getNLicenca() %></td>
-                        <td><%= v.getNome() %></td>
+                        <td><%= util.Html.escape(v.getNLicenca()) %></td>
+                        <td><%= util.Html.escape(v.getNome()) %></td>
                         <td>
-                            <a href="vets?p=edit&id=<%= v.getNLicenca() %>" class="btn btn-sm">Editar</a>
+                            <a href="vets?p=edit&id=<%= util.Html.escape(v.getNLicenca()) %>" class="btn btn-sm">Editar</a>
                         </td>
                     </tr>
                     <%

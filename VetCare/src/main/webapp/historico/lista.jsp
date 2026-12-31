@@ -34,16 +34,16 @@
     if (a != null) {
   %>
   <div class="card" style="margin-bottom: 20px;">
-    <h2>Ficha Clínica: <%= a.getNome() %></h2>
+    <h2>Ficha Clínica: <%= util.Html.escape(a.getNome()) %></h2>
     <div style="display: flex; gap: 40px;">
         <div style="flex: 1;">
-            <p><strong>Espécie:</strong> <%= a.getCatalogoNomeComum() %></p>
-            <p><strong>Raça:</strong> <%= a.getRaca() %></p>
-            <p><strong>Sexo:</strong> <%= a.getSexo() %></p>
+            <p><strong>Espécie:</strong> <%= util.Html.escape(a.getCatalogoNomeComum()) %></p>
+            <p><strong>Raça:</strong> <%= util.Html.escape(a.getRaca()) %></p>
+            <p><strong>Sexo:</strong> <%= util.Html.escape(a.getSexo()) %></p>
         </div>
         <div style="flex: 1;">
-            <p><strong>Idade:</strong> <%= a.getIdadeFormatada() %></p>
-            <p><strong>Escalão Etário:</strong> <span class="badge"><%= a.getEscalaoEtario(a.getExpectativaVida()) %></span></p>
+            <p><strong>Idade:</strong> <%= util.Html.escape(a.getIdadeFormatada()) %></p>
+            <p><strong>Escalão Etário:</strong> <span class="badge"><%= util.Html.escape(a.getEscalaoEtario(a.getExpectativaVida())) %></span></p>
         </div>
     </div>
   </div>
@@ -65,9 +65,9 @@
         <tbody>
             <% for (Map<String, Object> ag : futuros) { %>
             <tr>
-                <td><%= ag.get("DataHora") %></td>
-                <td><strong><%= ag.get("Servico") %></strong></td>
-                <td><%= ag.get("Motivo") != null ? ag.get("Motivo") : "-" %></td>
+                <td><%= util.Html.escape(ag.get("DataHora")) %></td>
+                <td><strong><%= util.Html.escape(ag.get("Servico")) %></strong></td>
+                <td><%= util.Html.escape(ag.get("Motivo") != null ? ag.get("Motivo") : "-") %></td>
             </tr>
             <% } %>
         </tbody>
@@ -78,7 +78,7 @@
   <div class="card">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
       <h3>Histórico Completo</h3>
-      <a href="historico?p=new&idAnimal=<%= a.getIdAnimal() %>" class="btn btn-primary">+ Novo Registo</a>
+      <a href="historico?p=new&idAnimal=<%= util.Html.escape(a.getIdAnimal()) %>" class="btn btn-primary">+ Novo Registo</a>
     </div>
 
     <table>
@@ -93,9 +93,9 @@
             <% if (historia != null && !historia.isEmpty()) {
                 for (Map<String, Object> record : historia) { %>
                 <tr>
-                    <td><%= record.get("DataHora") %></td>
-                    <td><strong><%= record.get("Tipo") %></strong><br><small><%= record.get("TipoGenerico") %></small></td>
-                    <td><%= record.get("Detalhes") %></td>
+                    <td><%= util.Html.escape(record.get("DataHora")) %></td>
+                    <td><strong><%= util.Html.escape(record.get("Tipo")) %></strong><br><small><%= util.Html.escape(record.get("TipoGenerico")) %></small></td>
+                    <td><%= util.Html.escape(record.get("Detalhes")) %></td>
                 </tr>
             <% } } else { %>
                 <tr><td colspan="3">Nenhum registo histórico encontrado.</td></tr>

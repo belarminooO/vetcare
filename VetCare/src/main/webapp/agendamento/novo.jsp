@@ -78,7 +78,7 @@ function filterAnimals(nif) {
                    if(msg == null) msg = "A clínica está fechada neste horário.";
             %>
                 <div style="background-color: #fee2e2; border: 1px solid #ef4444; color: #b91c1c; padding: 10px; border-radius: 4px; margin-bottom: 20px;">
-                    Erro: <%= msg %>
+                    Erro: <%= util.Html.escape(msg) %>
                 </div>
             <% } else if ("overlap_animal".equals(request.getParameter("error"))) { %>
                 <div style="background-color: #fee2e2; border: 1px solid #ef4444; color: #b91c1c; padding: 10px; border-radius: 4px; margin-bottom: 20px;">
@@ -99,7 +99,7 @@ function filterAnimals(nif) {
                         if(clinicas != null) {
                             for(clinica.Clinica c : clinicas) {
                         %>
-                            <option value="<%= c.getIdClinica() %>"><%= c.getLocalidade() %> (<%= c.getMoradaCompleta() %>)</option>
+                            <option value="<%= util.Html.escape(c.getIdClinica()) %>"><%= util.Html.escape(c.getLocalidade()) %> (<%= util.Html.escape(c.getMoradaCompleta()) %>)</option>
                         <% 
                             }
                         } 
@@ -126,7 +126,7 @@ function filterAnimals(nif) {
                            if(clientes!=null) for(Cliente c : clientes) {
                                 boolean sel = c.getNif().equals(selNif);
                         %>
-                           <option value="<%= c.getNif() %>" <%= sel ? "selected" : "" %>><%= c.getNomeCompleto() %></option>
+                           <option value="<%= util.Html.escape(c.getNif()) %>" <%= sel ? "selected" : "" %>><%= util.Html.escape(c.getNomeCompleto()) %></option>
                         <% } %>
                     </select>
                 </div>
@@ -141,7 +141,7 @@ function filterAnimals(nif) {
                            if(animais!=null) for(Animal a : animais) {
                                 boolean sel = a.getIdAnimal().equals(selAnimal);
                         %>
-                           <option value="<%= a.getIdAnimal() %>" data-tutor="<%= a.getClienteNif() %>" <%= sel ? "selected" : "" %>><%= a.getNome() %></option>
+                           <option value="<%= util.Html.escape(a.getIdAnimal()) %>" data-tutor="<%= util.Html.escape(a.getClienteNif()) %>" <%= sel ? "selected" : "" %>><%= util.Html.escape(a.getNome()) %></option>
                         <% } %>
                     </select>
                 </div>
@@ -151,7 +151,7 @@ function filterAnimals(nif) {
                     <select name="TipoServico" required>
                         <% List<TipoServico> tipos = (List<TipoServico>) request.getAttribute("listaTipos");
                            if(tipos!=null) for(TipoServico t : tipos) { %>
-                           <option value="<%= t.getIdServico() %>"><%= t.getNome() %></option>
+                           <option value="<%= util.Html.escape(t.getIdServico()) %>"><%= util.Html.escape(t.getNome()) %></option>
                         <% } %>
                     </select>
                 </div>

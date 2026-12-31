@@ -61,16 +61,16 @@
                         for (Agendamento a : lista) {
                     %>
                     <tr>
-                        <td><%= a.getDataHoraInicio() %></td>
-                        <td><%= a.getMotivo() %></td>
-                        <td><%= (a.getAnimalId() != null ? a.getAnimalId() : "-") %></td>
-                        <td><%= a.getClienteNif() %></td>
-                        <td><span class="badge"><%= (a.getStatus()!=null?a.getStatus():"Agendado") %></span></td>
+                        <td><%= util.Html.escape(a.getDataHoraInicio()) %></td>
+                        <td><%= util.Html.escape(a.getMotivo()) %></td>
+                        <td><%= util.Html.escape((a.getAnimalId() != null ? a.getAnimalId() : "-")) %></td>
+                        <td><%= util.Html.escape(a.getClienteNif()) %></td>
+                        <td><span class="badge"><%= util.Html.escape((a.getStatus()!=null?a.getStatus():"Agendado")) %></span></td>
                         <td>
                             <% if (!"Cancelado".equals(a.getStatus()) && !"Rejeitado".equals(a.getStatus())) { %>
-                                <a href="agendamentos?p=cancel&id=<%= a.getIdAgendamento() %>" class="btn btn-sm btn-danger" onclick="return confirm('Confirmar cancelamento?')">Cancelar</a>
-                                <a href="agendamentos?p=reject&id=<%= a.getIdAgendamento() %>" class="btn btn-sm btn-secondary" onclick="return confirm('Confirmar rejeição?')">Rejeitar</a>
-                                <a href="agendamentos?p=resched&id=<%= a.getIdAgendamento() %>" class="btn btn-sm">Reagendar</a>
+                                <a href="agendamentos?p=cancel&id=<%= util.Html.escape(a.getIdAgendamento()) %>" class="btn btn-sm btn-danger" onclick="return confirm('Confirmar cancelamento?')">Cancelar</a>
+                                <a href="agendamentos?p=reject&id=<%= util.Html.escape(a.getIdAgendamento()) %>" class="btn btn-sm btn-secondary" onclick="return confirm('Confirmar rejeição?')">Rejeitar</a>
+                                <a href="agendamentos?p=resched&id=<%= util.Html.escape(a.getIdAgendamento()) %>" class="btn btn-sm">Reagendar</a>
                             <% } %>
                         </td>
                     </tr>

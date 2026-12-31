@@ -97,7 +97,7 @@
         <% String msg = request.getParameter("msg");
            if (msg != null && !msg.isEmpty()) { %>
            <div class="card" style="background-color: #fff3cd; border-color: #ffeeba; color: #856404; margin-bottom: 20px;">
-               <strong>Aviso:</strong> <%= java.net.URLDecoder.decode(msg, "UTF-8") %>
+               <strong>Aviso:</strong> <%= util.Html.escape(java.net.URLDecoder.decode(msg, "UTF-8")) %>
            </div>
         <% } %>
 
@@ -119,7 +119,7 @@
                             if(allClinicas != null) for(clinica.Clinica c : allClinicas) {
                                 boolean isSel = (selClinicaId != null && c.getIdClinica() == selClinicaId);
                             %>
-                                <option value="<%= c.getIdClinica() %>" <%= isSel ? "selected" : "" %>><%= c.getLocalidade() %></option>
+                                <option value="<%= util.Html.escape(c.getIdClinica()) %>" <%= isSel ? "selected" : "" %>><%= util.Html.escape(c.getLocalidade()) %></option>
                             <% } %>
                         </select>
                     </div>
@@ -132,8 +132,8 @@
                                 if(filteredHoras != null && !filteredHoras.isEmpty()) {
                                     for(Horario h : filteredHoras) { 
                              %>
-                                <option value="<%= h.getIdHorario() %>">
-                                    <%= h.getDiaSemana() %>: <%= h.getHoraInicio().toString().substring(0,5) %> - <%= h.getHoraFim().toString().substring(0,5) %>
+                                <option value="<%= util.Html.escape(h.getIdHorario()) %>">
+                                    <%= util.Html.escape(h.getDiaSemana()) %>: <%= util.Html.escape(h.getHoraInicio().toString().substring(0,5)) %> - <%= util.Html.escape(h.getHoraFim().toString().substring(0,5)) %>
                                 </option>
                              <%     }
                                 } else { %>
@@ -146,7 +146,7 @@
                         <select name="IDServico" id="selServico" required class="form-control">
                              <% List<TipoServico> tipos = (List<TipoServico>) request.getAttribute("listaTipos");
                                 if(tipos!=null) for(TipoServico t : tipos) { %>
-                                <option value="<%= t.getIdServico() %>"><%= t.getNome() %></option>
+                                <option value="<%= util.Html.escape(t.getIdServico()) %>"><%= util.Html.escape(t.getNome()) %></option>
                              <% } %>
                         </select>
                     </div>
@@ -155,7 +155,7 @@
                         <select name="NLicenca" id="selVet" required class="form-control">
                              <% List<Veterinario> vets = (List<Veterinario>) request.getAttribute("listaVets");
                                 if(vets!=null) for(Veterinario v : vets) { %>
-                                <option value="<%= v.getNLicenca() %>"><%= v.getNome() %></option>
+                                <option value="<%= util.Html.escape(v.getNLicenca()) %>"><%= util.Html.escape(v.getNome()) %></option>
                              <% } %>
                         </select>
                     </div>
@@ -181,10 +181,10 @@
                  <% List<Escala> escalas = (List<Escala>) request.getAttribute("listaEscalas");
                     if(escalas!=null) for(Escala e : escalas) { %>
                     <tr>
-                        <td><strong><%= e.clinica %></strong></td>
-                        <td><%= e.dia %> <%= e.hora %></td>
-                        <td><%= e.servicoNome %></td>
-                        <td><%= e.vetNome %></td>
+                        <td><strong><%= util.Html.escape(e.clinica) %></strong></td>
+                        <td><%= util.Html.escape(e.dia) %> <%= util.Html.escape(e.hora) %></td>
+                        <td><%= util.Html.escape(e.servicoNome) %></td>
+                        <td><%= util.Html.escape(e.vetNome) %></td>
                         <td>
                             <% 
                                 // Fetch all hours to lookup clinic IDs for the edit button
@@ -201,7 +201,7 @@
                                 }
                             %>
                             <button type="button" class="btn btn-warning" style="padding: 2px 8px; font-size: 0.8rem;" 
-                                onclick="fillForm('<%= e.idHorario %>', '<%= e.idServico %>', '<%= e.nLicenca %>', '<%= eClinicaId %>')">
+                                onclick="fillForm('<%= util.Html.escape(e.idHorario) %>', '<%= util.Html.escape(e.idServico) %>', '<%= util.Html.escape(e.nLicenca) %>', '<%= util.Html.escape(eClinicaId) %>')">
                                 Editar
                             </button>
                         </td>

@@ -54,19 +54,19 @@
                         for (Cliente c : lista) {
                     %>
                     <tr>
-                        <td><%= c.getNif() %></td>
-                        <td><%= c.getNomeCompleto() %></td>
-                        <td><%= c.getTipoCliente() %></td>
-                        <td><%= (c.getContactos() != null ? c.getContactos() : "-") %></td>
+                        <td><%= util.Html.escape(c.getNif()) %></td>
+                        <td><%= util.Html.escape(c.getNomeCompleto()) %></td>
+                        <td><%= util.Html.escape(c.getTipoCliente()) %></td>
+                        <td><%= util.Html.escape((c.getContactos() != null ? c.getContactos() : "-")) %></td>
                         <td>
-                            <%= (c.getMorada() != null ? c.getMorada() : "") %>
+                            <%= util.Html.escape((c.getMorada() != null ? c.getMorada() : "")) %>
                             <small style="display:block; color:#666;">
-                                <%= (c.getConcelho() != null ? c.getConcelho() : "") %> <%= (c.getDistrito() != null ? ", " + c.getDistrito() : "") %>
+                                <%= util.Html.escape((c.getConcelho() != null ? c.getConcelho() : "")) %> <%= util.Html.escape((c.getDistrito() != null ? ", " + c.getDistrito() : "")) %>
                             </small>
                         </td>
-                        <td><%= (c.getPreferenciasLinguisticas() != null ? c.getPreferenciasLinguisticas() : "-") %></td>
+                        <td><%= util.Html.escape((c.getPreferenciasLinguisticas() != null ? c.getPreferenciasLinguisticas() : "-")) %></td>
                         <td>
-                            <a href="clientes?p=edit&nif=<%= c.getNif() %>" class="btn btn-sm btn-primary">Editar</a>
+                            <a href="clientes?p=edit&nif=<%= util.Html.escape(c.getNif()) %>" class="btn btn-sm btn-primary">Editar</a>
                         </td>
                     </tr>
                     <%

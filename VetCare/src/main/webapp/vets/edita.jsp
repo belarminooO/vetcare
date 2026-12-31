@@ -35,8 +35,8 @@ import="veterinario.Veterinario" %>
           <div style="margin-bottom: 15px">
             <label>Nº Cédula (NLicenca):</label>
             <input type="text" name="NLicenca" required style="width:100%"
-            value="<%= (v!=null) ? v.getNLicenca() : "" %>" <%= (v!=null) ?
-            "readonly" : "" %>>
+            value="<%= util.Html.escape((v!=null) ? v.getNLicenca() : "") %>" <%= util.Html.escape((v!=null) ?
+            "readonly" : "") %>>
             <small
               >Se estiver a editar, o número de cédula não pode ser
               alterado.</small
@@ -45,7 +45,7 @@ import="veterinario.Veterinario" %>
           <div style="margin-bottom: 15px">
             <label>Nome Completo:</label>
             <input type="text" name="Nome" required style="width:100%"
-            value="<%= (v!=null) ? v.getNome() : "" %>">
+            value="<%= util.Html.escape((v!=null) ? v.getNome() : "") %>">
           </div>
           <button type="submit" class="btn btn-primary">Gravar</button>
           <a href="vets" class="btn btn-secondary">Cancelar</a>

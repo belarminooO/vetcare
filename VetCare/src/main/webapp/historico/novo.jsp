@@ -87,7 +87,7 @@ function toggleType(val) {
                            if(animais!=null) for(Animal a : animais) {
                                 boolean isSelected = (selectedId != null && selectedId.equals(a.getIdAnimal()));
                         %>
-                           <option value="<%= a.getIdAnimal() %>" <%= isSelected ? "selected" : "" %>><%= a.getNome() %></option>
+                           <option value="<%= util.Html.escape(a.getIdAnimal()) %>" <%= isSelected ? "selected" : "" %>><%= util.Html.escape(a.getNome()) %></option>
                         <% } %>
                     </select>
                 </div>

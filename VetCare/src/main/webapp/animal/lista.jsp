@@ -41,7 +41,7 @@
                             <%
                             List<Cliente> allClients = ClienteDAO.getAll();
                             if(allClients!=null) for(Cliente c : allClients) { %>
-                                <option value="<%= c.getNomeCompleto() %>">
+                                <option value="<%= util.Html.escape(c.getNomeCompleto()) %>">
                             <% } %>
                         </datalist>
                         <button type="submit" class="btn btn-sm btn-secondary" style="margin-left:5px;">Pesquisar</button>
@@ -53,14 +53,14 @@
             <% String msg = (String) session.getAttribute("msg");
                if(msg != null) { session.removeAttribute("msg"); %>
                 <div class="badge" style="background:#d4edda; color:#155724; padding:10px; margin-bottom:15px; display:block; width:100%; border:1px solid #c3e6cb;">
-                   <%= msg %>
+                   <%= util.Html.escape(msg) %>
                 </div>
             <% } %>
 
             <% String msgErr = (String) session.getAttribute("msgErr");
                if(msgErr != null) { session.removeAttribute("msgErr"); %>
                 <div class="badge" style="background:#f8d7da; color:#721c24; padding:10px; margin-bottom:15px; display:block; width:100%; border:1px solid #f5c6cb;">
-                   <%= msgErr %>
+                   <%= util.Html.escape(msgErr) %>
                 </div>
             <% } %>
 
@@ -85,23 +85,23 @@
                      <tr>
                         <td style="width: 50px; text-align: center;">
                             <% if (base64 != null) { %>
-                                <img src="<%= base64 %>" 
+                                <img src="<%= util.Html.escape(base64) %>" 
                                      style="width: 40px; height: 40px; object-fit: cover; border-radius: 50%; border: 1px solid #ddd;">
                             <% } else { %>
                                 <div style="width: 40px; height: 40px; border-radius: 50%; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #999;">N/A</div>
                             <% } %>
                         </td>
-                        <td><%= a.getNome() %></td>
-                        <td><%= a.getCatalogoNomeComum() %></td>
+                        <td><%= util.Html.escape(a.getNome()) %></td>
+                        <td><%= util.Html.escape(a.getCatalogoNomeComum()) %></td>
                         <td>
-                            <%= a.getIdadeFormatada() %><br>
-                            <span class="badge" style="background: #e9ecef; color: #495057;"><%= a.getEscalaoEtario(a.getExpectativaVida()) %></span>
+                            <%= util.Html.escape(a.getIdadeFormatada()) %><br>
+                            <span class="badge" style="background: #e9ecef; color: #495057;"><%= util.Html.escape(a.getEscalaoEtario(a.getExpectativaVida())) %></span>
                         </td>
-                        <td><%= a.getClienteNif() %></td>
+                        <td><%= util.Html.escape(a.getClienteNif()) %></td>
                         <td>
-                            <a href="animais?p=edit&id=<%= a.getIdAnimal() %>" class="btn btn-sm">Editar</a>
-                            <a href="animais?p=genealogia&id=<%= a.getIdAnimal() %>" class="btn btn-sm btn-secondary">Genealogia</a>
-                            <a href="historico?idAnimal=<%= a.getIdAnimal() %>" class="btn btn-sm btn-secondary">Histórico</a>
+                            <a href="animais?p=edit&id=<%= util.Html.escape(a.getIdAnimal()) %>" class="btn btn-sm">Editar</a>
+                            <a href="animais?p=genealogia&id=<%= util.Html.escape(a.getIdAnimal()) %>" class="btn btn-sm btn-secondary">Genealogia</a>
+                            <a href="historico?idAnimal=<%= util.Html.escape(a.getIdAnimal()) %>" class="btn btn-sm btn-secondary">Histórico</a>
                         </td>
                     </tr>
                     <%

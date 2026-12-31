@@ -304,7 +304,29 @@ public class AgendamentoDAO {
         if (month == Calendar.DECEMBER && day == 25)
             return true; // Natal
 
-        return false;
+        // Feriados móveis, calculados a partir da Páscoa
+        java.time.LocalDate dia = java.time.LocalDate.of(cal.get(Calendar.YEAR), month + 1, day);
+        java.time.LocalDate pascoa = getPascoa(dia.getYear());
+
+        return dia.equals(pascoa.minusDays(2)) // Sexta-feira Santa
+                || dia.equals(pascoa.plusDays(60)); // Corpo de Deus
+    }
+
+    /**
+     * Calcula o domingo de Páscoa (algoritmo de Meeus para o calendário gregoriano).
+     * 
+     * @param ano Ano pretendido.
+     * @return Data do domingo de Páscoa.
+     */
+    static java.time.LocalDate getPascoa(int ano) {
+        int a = ano % 19;
+        int b = ano / 100;
+        int c = ano % 100;
+        int d = (19 * a + b - b / 4 - (b - (b + 8) / 25 + 1) / 3 + 15) % 30;
+        int e = (32 + 2 * (b % 4) + 2 * (c / 4) - d - c % 4) % 7;
+        int f = d + e - 7 * ((a + 11 * d + 22 * e) / 451) + 114;
+
+        return java.time.LocalDate.of(ano, f / 31, f % 31 + 1);
     }
 
     /**

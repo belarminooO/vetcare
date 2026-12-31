@@ -38,7 +38,7 @@
             <ul>
             <% List<Animal> velhos = (List<Animal>) request.getAttribute("animaisVelhos");
                if(velhos!=null) for(Animal a : velhos) { %>
-               <li><%= a.getNome() %> (<%= a.getCatalogoNomeComum() %>)</li>
+               <li><%= util.Html.escape(a.getNome()) %> (<%= util.Html.escape(a.getCatalogoNomeComum()) %>)</li>
             <% } %>
             </ul>
         </div>
@@ -48,7 +48,7 @@
             <ul>
             <% Map<String, Integer> obesos = (Map<String, Integer>) request.getAttribute("tutoresObesos");
                if(obesos!=null) for(Map.Entry<String,Integer> e : obesos.entrySet()) { %>
-               <li><%= e.getKey() %>: <%= e.getValue() %> animais</li>
+               <li><%= util.Html.escape(e.getKey()) %>: <%= util.Html.escape(e.getValue()) %> animais</li>
             <% } %>
             </ul>
         </div>
@@ -58,7 +58,7 @@
             <ul>
             <% List<String> cancels = (List<String>) request.getAttribute("topCancelamentos");
                if(cancels!=null) for(String s : cancels) { %>
-               <li><%= s %></li>
+               <li><%= util.Html.escape(s) %></li>
             <% } %>
             </ul>
         </div>
@@ -73,7 +73,7 @@
                     <select name="id" required style="width:100%; padding: 5px; border-radius: 4px; border: 1px solid #ddd;">
                         <% List<Animal> animalsForExport = animal.AnimalDAO.getAll();
                            if(animalsForExport!=null) for(Animal a : animalsForExport) { %>
-                           <option value="<%= a.getIdAnimal() %>"><%= a.getNome() %> (Tutor NIF: <%= a.getClienteNif() %>)</option>
+                           <option value="<%= util.Html.escape(a.getIdAnimal()) %>"><%= util.Html.escape(a.getNome()) %> (Tutor NIF: <%= util.Html.escape(a.getClienteNif()) %>)</option>
                         <% } %>
                     </select>
                 </div>
@@ -100,7 +100,7 @@
                 <button type="submit" class="btn btn-secondary" style="margin-top:10px;">Importar Dados</button>
             </form>
             <% String msg = request.getParameter("msg"); if(msg!=null){ %>
-                <div style="margin-top:10px; padding:10px; background:#d4edda; color:#155724; border-radius:4px;"><%= msg %></div>
+                <div style="margin-top:10px; padding:10px; background:#d4edda; color:#155724; border-radius:4px;"><%= util.Html.escape(msg) %></div>
             <% } %>
         </div>
 
@@ -109,7 +109,7 @@
             <ul>
             <% Map<String, Integer> agenda = (Map<String, Integer>) request.getAttribute("agendaSemana");
                if(agenda!=null) for(Map.Entry<String,Integer> e : agenda.entrySet()) { %>
-               <li><%= e.getKey() %>: <%= e.getValue() %> agendamentos</li>
+               <li><%= util.Html.escape(e.getKey()) %>: <%= util.Html.escape(e.getValue()) %> agendamentos</li>
             <% } %>
             </ul>
         </div>

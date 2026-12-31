@@ -59,47 +59,47 @@ function toggleEmpresa(val) {
 
                 <div style="margin-bottom:15px;">
                     <label>NIF: <span style="color:red;">*</span></label>
-                    <input type="text" name="NIF" value="<%= nif %>" required pattern="\d{9}" title="O NIF deve ter 9 dígitos" maxlength="9">
+                    <input type="text" name="NIF" value="<%= util.Html.escape(nif) %>" required pattern="\d{9}" title="O NIF deve ter 9 dígitos" maxlength="9">
                 </div>
 
                 <div style="margin-bottom:15px;">
                     <label>Nome Completo: <span style="color:red;">*</span></label>
-                    <input type="text" name="NomeCompleto" value="<%= nome %>" required style="width:100%">
+                    <input type="text" name="NomeCompleto" value="<%= util.Html.escape(nome) %>" required style="width:100%">
                 </div>
 
                 <div style="margin-bottom:15px;">
                     <label>Contactos: <span style="color:red;">*</span></label>
-                    <input type="text" name="Contactos" value="<%= (c!=null && c.getContactos()!=null) ? c.getContactos() : "" %>" required style="width:100%" placeholder="Telefone ou Email">
+                    <input type="text" name="Contactos" value="<%= util.Html.escape((c!=null && c.getContactos()!=null) ? c.getContactos() : "") %>" required style="width:100%" placeholder="Telefone ou Email">
                 </div>
 
                 <div style="margin-bottom:15px;">
                     <label>Morada: <span style="color:red;">*</span></label>
-                    <input type="text" name="Morada" value="<%= (c!=null && c.getMorada()!=null) ? c.getMorada() : "" %>" required style="width:100%">
+                    <input type="text" name="Morada" value="<%= util.Html.escape((c!=null && c.getMorada()!=null) ? c.getMorada() : "") %>" required style="width:100%">
                 </div>
 
                 <div style="display: flex; gap: 10px; margin-bottom: 15px;">
                     <div style="flex: 1;">
                         <label>Distrito: <span style="color:red;">*</span></label>
-                        <input type="text" name="Distrito" value="<%= (c!=null && c.getDistrito()!=null) ? c.getDistrito() : "" %>" required style="width:100%">
+                        <input type="text" name="Distrito" value="<%= util.Html.escape((c!=null && c.getDistrito()!=null) ? c.getDistrito() : "") %>" required style="width:100%">
                     </div>
                     <div style="flex: 1;">
                         <label>Concelho (opcional):</label>
-                        <input type="text" name="Concelho" value="<%= (c!=null && c.getConcelho()!=null) ? c.getConcelho() : "" %>" style="width:100%">
+                        <input type="text" name="Concelho" value="<%= util.Html.escape((c!=null && c.getConcelho()!=null) ? c.getConcelho() : "") %>" style="width:100%">
                     </div>
                     <div style="flex: 1;">
                         <label>Freguesia (opcional):</label>
-                        <input type="text" name="Freguesia" value="<%= (c!=null && c.getFreguesia()!=null) ? c.getFreguesia() : "" %>" style="width:100%">
+                        <input type="text" name="Freguesia" value="<%= util.Html.escape((c!=null && c.getFreguesia()!=null) ? c.getFreguesia() : "") %>" style="width:100%">
                     </div>
                 </div>
 
                 <div style="margin-bottom:15px;">
                     <label>Preferências Linguísticas (opcional):</label>
-                    <input type="text" name="PreferenciasLinguisticas" value="<%= (c!=null && c.getPreferenciasLinguisticas()!=null) ? c.getPreferenciasLinguisticas() : "" %>" style="width:100%">
+                    <input type="text" name="PreferenciasLinguisticas" value="<%= util.Html.escape((c!=null && c.getPreferenciasLinguisticas()!=null) ? c.getPreferenciasLinguisticas() : "") %>" style="width:100%">
                 </div>
 
                 <div id="divCapital" style="display:none; margin-bottom:15px;">
                      <label>Capital Social:</label>
-                     <input type="number" name="CapitalSocial" step="0.01" value="<%= (c instanceof ClienteEmpresa && ((ClienteEmpresa)c).getCapitalSocial()!=null) ? ((ClienteEmpresa)c).getCapitalSocial() : "" %>">
+                     <input type="number" name="CapitalSocial" step="0.01" value="<%= util.Html.escape((c instanceof ClienteEmpresa && ((ClienteEmpresa)c).getCapitalSocial()!=null) ? ((ClienteEmpresa)c).getCapitalSocial() : "") %>">
                 </div>
 
                 <button type="submit" class="btn btn-primary">Gravar</button>
