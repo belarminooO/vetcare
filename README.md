@@ -27,12 +27,9 @@
         <li><a href="#features--key-highlights">Features & Key Highlights</a></li>
       </ul>
     </li>
-    <li>
-      <a href="#architecture--constraints">Architecture & Constraints</a>
-      <ul>
-        <li><a href="#database-models">Database Models</a></li>
-      </ul>
-    </li>
+    <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#appointment-rules">Appointment Rules</a></li>
+    <li><a href="#database-design">Database Design</a></li>
     <li><a href="#lessons-learned">Lessons Learned</a></li>
     <li>
       <a href="#getting-started">Getting Started</a>
@@ -141,8 +138,33 @@ It serves two kinds of users: the **reception**, which manages clients, animals 
 
 ---
 
-<!-- ARCHITECTURE & CONSTRAINTS -->
-## Architecture & Constraints
+<!-- ARCHITECTURE -->
+## Architecture
+
+```mermaid
+flowchart LR
+    B[Browser] --> J[JSP pages]
+    B --> S[Servlets]
+    S --> D[DAO classes]
+    D --> M[(MySQL)]
+    S --> J
+    S <--> F[XML and JSON files]
+```
+
+| Package | Responsibility |
+| --- | --- |
+| `cliente`, `animal`, `veterinario` | Main records |
+| `agendamento` | Appointments and calendar rules |
+| `historico` | Clinical history |
+| `clinica`, `manager` | Clinics, schedules and reports |
+| `util` | Configuration, data exchange and helpers |
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+<!-- APPOINTMENT RULES -->
+## Appointment Rules
 
 ```mermaid
 flowchart TD
@@ -155,25 +177,12 @@ flowchart TD
     S -- yes --> I[Saved in the database]
 ```
 
-| Package | Responsibility |
-| --- | --- |
-| `cliente`, `animal`, `veterinario` | Main records |
-| `agendamento` | Appointments and calendar rules |
-| `historico` | Clinical history |
-| `clinica`, `manager` | Clinics, schedules and reports |
-| `util` | Configuration, data exchange and helpers |
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-```mermaid
-flowchart LR
-    B[Browser] --> J[JSP pages]
-    B --> S[Servlets]
-    S --> D[DAO classes]
-    D --> M[(MySQL)]
-    S --> J
-    S <--> F[XML and JSON files]
-```
+---
 
-### Database Models
+<!-- DATABASE DESIGN -->
+## Database Design
 
 The database was designed in two steps with [ERDPlus](https://erdplus.com/). The diagrams keep the Portuguese names used in the SQL.
 
