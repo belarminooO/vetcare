@@ -113,12 +113,6 @@ public class AnimalServlet extends HttpServlet {
         String caract = trimToNull(getFieldValue(request, "CaracteristicasDistintivas"));
         String microchip = trimToNull(getFieldValue(request, "NumeroTransponder"));
 
-        System.out.println("    [DEBUG] Dados Recebidos:");
-        System.out.println("    - Nome: " + nome);
-        System.out.println("    - EstadoReprodutivo: [" + (estadoRep == null ? "NULL" : estadoRep) + "] Len="
-                + (estadoRep != null ? estadoRep.length() : 0));
-        System.out.println("    - Cores: " + cores);
-
         Animal a = new Animal();
         if (idStr != null)
             a.setIdAnimal(Integer.parseInt(idStr));
@@ -165,20 +159,20 @@ public class AnimalServlet extends HttpServlet {
 
         StringBuilder erros = new StringBuilder();
         if (a.getNome() == null)
-            erros.append("<li>O campo <b>Nome</b> é obrigatório.</li>");
+            erros.append("Nome; ");
         if (a.getClienteNif() == null)
-            erros.append("<li>O campo <b>Tutor (Cliente)</b> é obrigatório.</li>");
+            erros.append("Tutor (Cliente); ");
         if (a.getCatalogoNomeComum() == null)
-            erros.append("<li>O campo <b>Espécie</b> é obrigatório.</li>");
+            erros.append("Espécie; ");
         if (a.getPesoAtual() == null)
-            erros.append("<li>O campo <b>Peso Atual</b> é obrigatório.</li>");
+            erros.append("Peso Atual; ");
         if (a.getDataNascimento() == null)
-            erros.append("<li>O campo <b>Data de Nascimento</b> é obrigatório ou inválido.</li>");
+            erros.append("Data de Nascimento; ");
         if (a.getEstadoReprodutivo() == null)
-            erros.append("<li>O campo <b>Estado Reprodutivo</b> é obrigatório.</li>");
+            erros.append("Estado Reprodutivo; ");
 
         if (erros.length() > 0) {
-            request.getSession().setAttribute("msgErr", "Corrija os seguintes erros:<ul>" + erros.toString() + "</ul>");
+            request.getSession().setAttribute("msgErr", "Campos em falta ou inválidos: " + erros.toString());
             request.setAttribute("animal", a);
             showEditForm(request, response);
             return;
@@ -189,8 +183,10 @@ public class AnimalServlet extends HttpServlet {
             request.getSession().setAttribute("msg", "Animal '" + a.getNome() + "' gravado com sucesso!");
             response.sendRedirect("animais");
         } else {
-            String dbErr = AnimalDAO.getLastError();
-            request.getSession().setAttribute("msgErr", "<b>Erro na Base de Dados:</b><br>" + dbErr);
+            // O erro da base de dados fica só no registo do servidor
+            request.getSession().setAttribute("msgErr", result == -2
+                    ? "Já existe um animal com este transponder ou com este nome e tutor."
+                    : "Não foi possível gravar o animal. Confirme os dados.");
             request.setAttribute("animal", a);
             showEditForm(request, response);
         }

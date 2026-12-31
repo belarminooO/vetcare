@@ -1,0 +1,8 @@
+# Configuração local (contém a password)
+VetCare/src/main/webapp/WEB-INF/config.properties
+
+# Ficheiros compilados
+VetCare/build/
+VetCare/src/main/webapp/WEB-INF/classes/
+
+.DS_Store

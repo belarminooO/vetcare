@@ -79,8 +79,6 @@ public class ManagerServlet extends HttpServlet {
             exportFullProfile(request, response, "xml");
         } else if ("json".equals(action)) {
             exportFullProfile(request, response, "json");
-        } else if ("import".equals(action)) {
-            processImport(request, response);
         }
     }
 
@@ -101,9 +99,7 @@ public class ManagerServlet extends HttpServlet {
                     new java.io.ByteArrayInputStream(xmlContent.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
         } else if (jsonContent != null && !jsonContent.trim().isEmpty()) {
             // Fix encoding for JSON parameter (force UTF-8)
-            String fixedJson = new String(jsonContent.getBytes(java.nio.charset.StandardCharsets.ISO_8859_1),
-                    java.nio.charset.StandardCharsets.UTF_8);
-            msg = DataTransfer.importAnimalFullProfileJson(fixedJson);
+            msg = DataTransfer.importAnimalFullProfileJson(jsonContent);
         }
 
         response.sendRedirect("manager?msg=" + java.net.URLEncoder.encode(msg, "UTF-8"));
@@ -126,11 +122,11 @@ public class ManagerServlet extends HttpServlet {
         int animalId = Integer.parseInt(idStr);
 
         if ("xml".equals(format)) {
-            response.setContentType("text/xml");
+            response.setContentType("text/xml; charset=UTF-8");
             response.setHeader("Content-Disposition", "attachment; filename=\"animal_" + animalId + ".xml\"");
             DataTransfer.exportAnimalFullProfileXml(animalId, response.getWriter());
         } else {
-            response.setContentType("application/json");
+            response.setContentType("application/json; charset=UTF-8");
             response.setHeader("Content-Disposition", "attachment; filename=\"animal_" + animalId + ".json\"");
             DataTransfer.exportAnimalFullProfileJson(animalId, response.getWriter());
         }
@@ -149,7 +145,9 @@ public class ManagerServlet extends HttpServlet {
             throws ServletException, IOException {
         String action = request.getParameter("action");
 
-        if ("atribuir".equals(action)) {
+        if ("import".equals(request.getParameter("p"))) {
+            processImport(request, response);
+        } else if ("atribuir".equals(action)) {
             String idHorarioStr = request.getParameter("IDHorario");
             String idServicoStr = request.getParameter("IDServico");
             String nLicenca = request.getParameter("NLicenca");

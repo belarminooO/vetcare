@@ -102,7 +102,7 @@
         <% } %>
 
         <div class="card">
-            <h2>4.2 Atribuir Supervisão (Veterinários)</h2>
+            <h2>Atribuir Supervisão (Veterinários)</h2>
             <form action="manager" method="post" id="formEscala">
                 <input type="hidden" name="action" value="atribuir">
                 <input type="hidden" name="oldIDHorario" id="oldIDHorario">

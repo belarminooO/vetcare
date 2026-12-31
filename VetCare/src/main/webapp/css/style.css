@@ -74,6 +74,37 @@ th {
   color: white;
 }
 
+.btn-primary:hover {
+  background-color: #0b5ed7;
+}
+
+.btn-secondary,
+.btn-info {
+  background-color: #e7f1ff;
+  color: #0a58ca;
+}
+
+.btn-secondary:hover,
+.btn-info:hover {
+  background-color: #cfe2ff;
+}
+
+.btn-danger {
+  background-color: #f8d7da;
+  color: #842029;
+}
+
+.btn-danger:hover {
+  background-color: #f1aeb5;
+}
+
+.badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: #e9ecef;
+  font-size: 13px;
+}
+
 .btn-sm {
   padding: 4px 8px;
   font-size: 12px;

@@ -62,7 +62,8 @@ public class AgendamentoDAO {
     }
 
     /**
-     * Armazena um novo agendamento, validando restrições de calendário.
+     * Armazena um agendamento, validando restrições de calendário. Se já tiver
+     * identificador, a marcação existente é alterada (reagendamento).
      * 
      * @param a Objeto contendo os dados do agendamento.
      * @return Número de registos afetados ou -2 se a data for inválida.
@@ -81,15 +82,18 @@ public class AgendamentoDAO {
         java.sql.Timestamp endNew = (a.getDataHoraFim() != null) ? a.getDataHoraFim()
                 : new java.sql.Timestamp(startNew.getTime() + durationMs);
 
-        if (checkAnimalOverlap(a.getAnimalId(), startNew, endNew)) {
+        if (checkAnimalOverlap(a, startNew, endNew)) {
             return -3; // Animal overlap
         }
 
-        if (checkServiceOverlap(a.getTipoServicoId(), a.getClinicaId(), startNew, endNew)) {
+        if (checkServiceOverlap(a, startNew, endNew)) {
             return -4; // Service overlap
         }
 
-        String sql = "INSERT INTO Agendamento (DataHoraInicio, Motivo, Cliente_NIF, Animal_IDAnimal, IDHorario, Clinica_IDClinica, TipoServico_IDServico) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        boolean reagendar = a.getIdAgendamento() != null;
+        String sql = reagendar
+                ? "UPDATE Agendamento SET DataHoraInicio = ?, Motivo = ?, Cliente_NIF = ?, Animal_IDAnimal = ?, IDHorario = ?, Clinica_IDClinica = ?, TipoServico_IDServico = ? WHERE IDAgendamento = ? AND Status NOT IN ('Cancelado', 'Rejeitado')"
+                : "INSERT INTO Agendamento (DataHoraInicio, Motivo, Cliente_NIF, Animal_IDAnimal, IDHorario, Clinica_IDClinica, TipoServico_IDServico) VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection con = new Configura().getConnection();
                 PreparedStatement ps = con.prepareStatement(sql)) {
@@ -105,6 +109,8 @@ public class AgendamentoDAO {
             ps.setInt(5, a.getHorarioId());
             ps.setInt(6, a.getClinicaId());
             ps.setInt(7, a.getTipoServicoId());
+            if (reagendar)
+                ps.setInt(8, a.getIdAgendamento());
 
             return ps.executeUpdate();
         } catch (SQLException e) {
@@ -114,34 +120,22 @@ public class AgendamentoDAO {
     }
 
     /**
-     * Verifica se existe algum agendamento conflituoso.
-     * Regras de Colisão:
-     * 1. O mesmo Animal não pode estar em dois sítios ao mesmo tempo.
-     * 2. O mesmo Serviço (na mesma Clínica) não pode ter sobreposição (Capacidade =
-     * 1).
-     * 
-     * @param animalId      Identificador do animal.
-     * @param tipoServicoId Identificador do tipo de serviço.
-     * @param clinicaId     Identificador da clínica.
-     * @param start         Data/Hora de início.
-     * @param end           Data/Hora de fim estimada.
-     * @return true se houver conflito.
-     */
-    /**
      * Verifica se o Animal já tem agendamento no intervalo.
      */
-    private static boolean checkAnimalOverlap(Integer animalId, java.sql.Timestamp start, java.sql.Timestamp end) {
-        if (animalId == null)
+    private static boolean checkAnimalOverlap(Agendamento a, java.sql.Timestamp start, java.sql.Timestamp end) {
+        if (a.getAnimalId() == null)
             return false;
         String sql = "SELECT COUNT(*) FROM Agendamento " +
                 "WHERE Animal_IDAnimal = ? " +
                 "AND Status NOT IN ('Cancelado', 'Rejeitado') " +
-                "AND (DataHoraInicio < ? AND DataHoraFim > ?)";
+                "AND (DataHoraInicio < ? AND DataHoraFim > ?) " +
+                "AND IDAgendamento <> ?";
         try (Connection con = new Configura().getConnection();
                 PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setInt(1, animalId);
+            ps.setInt(1, a.getAnimalId());
             ps.setTimestamp(2, end);
             ps.setTimestamp(3, start);
+            ps.setInt(4, a.getIdAgendamento() != null ? a.getIdAgendamento() : 0);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next())
                     return rs.getInt(1) > 0;
@@ -155,18 +149,19 @@ public class AgendamentoDAO {
     /**
      * Verifica se o Serviço já está ocupado nesta clínica no intervalo.
      */
-    private static boolean checkServiceOverlap(Integer tipoServicoId, Integer clinicaId, java.sql.Timestamp start,
-            java.sql.Timestamp end) {
+    private static boolean checkServiceOverlap(Agendamento a, java.sql.Timestamp start, java.sql.Timestamp end) {
         String sql = "SELECT COUNT(*) FROM Agendamento " +
                 "WHERE TipoServico_IDServico = ? AND Clinica_IDClinica = ? " +
                 "AND Status NOT IN ('Cancelado', 'Rejeitado') " +
-                "AND (DataHoraInicio < ? AND DataHoraFim > ?)";
+                "AND (DataHoraInicio < ? AND DataHoraFim > ?) " +
+                "AND IDAgendamento <> ?";
         try (Connection con = new Configura().getConnection();
                 PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setInt(1, tipoServicoId);
-            ps.setInt(2, clinicaId);
+            ps.setInt(1, a.getTipoServicoId());
+            ps.setInt(2, a.getClinicaId());
             ps.setTimestamp(3, end);
             ps.setTimestamp(4, start);
+            ps.setInt(5, a.getIdAgendamento() != null ? a.getIdAgendamento() : 0);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next())
                     return rs.getInt(1) > 0;

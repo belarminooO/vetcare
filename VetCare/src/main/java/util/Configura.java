@@ -50,10 +50,13 @@ public class Configura {
 	private String database = database_;
 	/** Endereço do servidor da base de dados. */
 	private String server = "localhost";
+	/** Porta do servidor MySQL. */
+	private String port = "3306";
+
 	/** Identificador do utilizador para acesso. */
 	private String usr = "root";
 	/** Credencial de acesso do utilizador. */
-	private String pwd = "your_password";
+	private String pwd = "";
 
 	/** Classe do driver JDBC selecionado. */
 	private String drv = null;
@@ -92,7 +95,7 @@ public class Configura {
 					+ this.database + ";encrypt=true;trustServerCertificate=true;";
 		} else if (this.isMySQL()) {
 			this.drv = "com.mysql.cj.jdbc.Driver";
-			this.url = "jdbc:mysql://" + this.server + ":3306/" + this.database
+			this.url = "jdbc:mysql://" + this.server + ":" + this.port + "/" + this.database
 					+ "?useLegacyDatetimeCode=false&serverTimezone=Europe/Lisbon";
 		}
 	}
@@ -105,11 +108,29 @@ public class Configura {
 	 */
 	public String getRealPath() {
 		if (filePath == null) {
-			filePath = "src/main/webapp/";
-			if (!new File(filePath).exists())
-				filePath = getWebRootPath(server);
+			filePath = getDeployedPath();
+			if (filePath == null)
+				filePath = new File("src/main/webapp/").exists() ? "src/main/webapp/" : getWebRootPath(server);
 		}
 		return filePath;
+	}
+
+	/**
+	 * Descobre a raiz da aplicação instalada no Tomcat, a partir da pasta
+	 * WEB-INF/classes onde esta classe está guardada.
+	 * 
+	 * @return Caminho da raiz ou nulo se não estiver num servidor web.
+	 */
+	private static String getDeployedPath() {
+		try {
+			File classes = new File(Configura.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+			File webInf = classes.getParentFile();
+			if (webInf != null && "WEB-INF".equals(webInf.getName()))
+				return webInf.getParent() + File.separator;
+		} catch (Exception e) {
+			System.err.println("Não foi possível descobrir a pasta da aplicação.");
+		}
+		return null;
 	}
 
 	/**
@@ -121,6 +142,7 @@ public class Configura {
 		Properties properties = new Properties();
 		try (FileInputStream fis = new FileInputStream(filePath)) {
 			properties.load(fis);
+			port = properties.getProperty("db.port", port).trim();
 			setSRV(properties.getProperty("db.server"));
 			setUSR(properties.getProperty("db.user"));
 			setPWD(properties.getProperty("db.password"));
@@ -173,7 +195,7 @@ public class Configura {
 				con.setTransactionIsolation(Connection.TRANSACTION_READ_UNCOMMITTED);
 			con.setAutoCommit(autocommit);
 		} catch (SQLException e) {
-			System.err.println("Impossível estabelecer ligação ao servidor SQL.");
+			System.err.println("Impossível estabelecer ligação ao servidor SQL: " + e.getMessage());
 		}
 		return con;
 	}

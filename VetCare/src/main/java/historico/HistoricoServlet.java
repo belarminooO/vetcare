@@ -112,11 +112,18 @@ public class HistoricoServlet extends HttpServlet {
             ps = c;
             servicoId = 1;
         } else if ("ExameFisico".equals(tipo)) {
+            for (String campo : new String[] { "Temperatura", "Peso", "FrequenciaCardiaca", "FrequenciaRespiratoria" }) {
+                if (getDecimal(request, campo) == null) {
+                    response.sendRedirect("historico?p=new&error=exam_numbers&idAnimal="
+                            + Integer.parseInt(request.getParameter("Animal_IDAnimal")));
+                    return;
+                }
+            }
             ExameFisico ef = new ExameFisico();
-            ef.setTemperatura(new java.math.BigDecimal(request.getParameter("Temperatura")));
-            ef.setPeso(new java.math.BigDecimal(request.getParameter("Peso")));
-            ef.setFrequenciaCardiaca(Integer.parseInt(request.getParameter("FrequenciaCardiaca")));
-            ef.setFrequenciaRespiratoria(Integer.parseInt(request.getParameter("FrequenciaRespiratoria")));
+            ef.setTemperatura(getDecimal(request, "Temperatura"));
+            ef.setPeso(getDecimal(request, "Peso"));
+            ef.setFrequenciaCardiaca(getDecimal(request, "FrequenciaCardiaca").intValue());
+            ef.setFrequenciaRespiratoria(getDecimal(request, "FrequenciaRespiratoria").intValue());
             ps = ef;
             servicoId = 4;
         } else if ("ResultadoExame".equals(tipo)) {
@@ -159,5 +166,18 @@ public class HistoricoServlet extends HttpServlet {
         HistoricoDAO.save(ps);
 
         response.sendRedirect("historico?idAnimal=" + animalId);
+    }
+
+    /**
+     * Lê um valor numérico do formulário, com vírgula ou ponto.
+     * 
+     * @return Valor lido ou nulo se estiver vazio ou for inválido.
+     */
+    private static java.math.BigDecimal getDecimal(HttpServletRequest request, String campo) {
+        try {
+            return new java.math.BigDecimal(request.getParameter(campo).trim().replace(",", "."));
+        } catch (RuntimeException e) {
+            return null;
+        }
     }
 }

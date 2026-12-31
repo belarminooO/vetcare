@@ -40,20 +40,15 @@ public class AgendamentoServlet extends HttpServlet {
 
         if ("new".equals(action)) {
             showNewForm(request, response);
-        } else if ("cancel".equals(action)) {
-            String id = request.getParameter("id");
-            if (id != null)
-                AgendamentoDAO.updateStatus(Integer.parseInt(id), "Cancelado");
-            response.sendRedirect("agendamentos");
-        } else if ("reject".equals(action)) {
-            String id = request.getParameter("id");
-            if (id != null)
-                AgendamentoDAO.updateStatus(Integer.parseInt(id), "Rejeitado");
-            response.sendRedirect("agendamentos");
         } else if ("resched".equals(action)) {
             String id = request.getParameter("id");
             if (id != null) {
-                request.setAttribute("agendamento", AgendamentoDAO.getById(Integer.parseInt(id)));
+                Agendamento a = AgendamentoDAO.getById(Integer.parseInt(id));
+                request.setAttribute("agendamento", a);
+                if (a != null) {
+                    request.setAttribute("selectedClienteNif", a.getClienteNif());
+                    request.setAttribute("selectedAnimalId", a.getAnimalId());
+                }
             }
             showNewForm(request, response);
         } else {
@@ -117,7 +112,21 @@ public class AgendamentoServlet extends HttpServlet {
      */
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        // Cancelar e rejeitar alteram dados, por isso só são aceites por POST
+        String action = request.getParameter("p");
+        String id = request.getParameter("id");
+        if (id != null && ("cancel".equals(action) || "reject".equals(action))) {
+            AgendamentoDAO.updateStatus(Integer.parseInt(id), "cancel".equals(action) ? "Cancelado" : "Rejeitado");
+            response.sendRedirect("agendamentos");
+            return;
+        }
+
         Agendamento a = new Agendamento();
+        String novo = "agendamentos?p=new&error=";
+        if (id != null && !id.isEmpty()) {
+            a.setIdAgendamento(Integer.parseInt(id));
+            novo = "agendamentos?p=resched&id=" + a.getIdAgendamento() + "&error=";
+        }
 
         a.setMotivo(request.getParameter("Motivo"));
         String nif = request.getParameter("Cliente_NIF");
@@ -144,12 +153,15 @@ public class AgendamentoServlet extends HttpServlet {
         }
 
         String dataStr = request.getParameter("DataHoraInicio");
-        if (dataStr != null && !dataStr.isEmpty()) {
+        if (dataStr == null || dataStr.isEmpty()) {
+            response.sendRedirect(novo + "missing_date");
+            return;
+        } else {
             LocalDateTime ldt = LocalDateTime.parse(dataStr);
             LocalDate localDate = ldt.toLocalDate();
 
             if (util.Calendario.fimDeSemana(localDate) || !util.Calendario.getDescricaoCompleta(localDate).isEmpty()) {
-                response.sendRedirect("agendamentos?p=new&error=weekend_holiday");
+                response.sendRedirect(novo + "weekend_holiday");
                 return;
             }
 
@@ -164,7 +176,7 @@ public class AgendamentoServlet extends HttpServlet {
                         + (hours.isEmpty() ? "" : " Horário de funcionamento: " + hours);
 
                 response.sendRedirect(
-                        "agendamentos?p=new&error=clinic_closed&msg=" + java.net.URLEncoder.encode(msg, "UTF-8"));
+                        novo + "clinic_closed&msg=" + java.net.URLEncoder.encode(msg, "UTF-8"));
                 return;
             }
 
@@ -173,11 +185,13 @@ public class AgendamentoServlet extends HttpServlet {
 
         int result = AgendamentoDAO.save(a);
         if (result == -3) {
-            response.sendRedirect("agendamentos?p=new&error=overlap_animal");
+            response.sendRedirect(novo + "overlap_animal");
         } else if (result == -4) {
-            response.sendRedirect("agendamentos?p=new&error=overlap_service");
+            response.sendRedirect(novo + "overlap_service");
         } else if (result == -2) {
-            response.sendRedirect("agendamentos?p=new&error=closed");
+            response.sendRedirect(novo + "closed");
+        } else if (result <= 0) {
+            response.sendRedirect(novo + "database");
         } else {
             response.sendRedirect("agendamentos");
         }

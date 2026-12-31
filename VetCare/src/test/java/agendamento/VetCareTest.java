@@ -34,6 +34,9 @@ public class VetCareTest {
         verificar(Html.escape("Tosse & febre").equals("Tosse &amp; febre"), "& escapado");
         verificar(Html.escape(12).equals("12"), "números");
 
+        verificar(Html.dataHora(Timestamp.valueOf("2026-12-31 09:30:00")).equals("31/12/2026 09:30"), "data formatada");
+        verificar(Html.dataHora(null).equals("-"), "data vazia");
+
         System.out.println("Todos os testes passaram");
     }
 

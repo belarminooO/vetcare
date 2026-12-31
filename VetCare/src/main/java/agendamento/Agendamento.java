@@ -55,7 +55,7 @@ public class Agendamento {
         this.status = rs.getString("Status");
         this.custo = rs.getBigDecimal("Custo");
         this.clienteNif = rs.getString("Cliente_NIF");
-        this.animalId = rs.getInt("Animal_IDAnimal");
+        this.animalId = (Integer) rs.getObject("Animal_IDAnimal");
         if (rs.wasNull())
             this.animalId = null;
         this.horarioId = rs.getInt("IDHorario");

@@ -61,15 +61,23 @@
                         for (Agendamento a : lista) {
                     %>
                     <tr>
-                        <td><%= util.Html.escape(a.getDataHoraInicio()) %></td>
+                        <td><%= util.Html.dataHora(a.getDataHoraInicio()) %></td>
                         <td><%= util.Html.escape(a.getMotivo()) %></td>
                         <td><%= util.Html.escape((a.getAnimalId() != null ? a.getAnimalId() : "-")) %></td>
                         <td><%= util.Html.escape(a.getClienteNif()) %></td>
                         <td><span class="badge"><%= util.Html.escape((a.getStatus()!=null?a.getStatus():"Agendado")) %></span></td>
                         <td>
                             <% if (!"Cancelado".equals(a.getStatus()) && !"Rejeitado".equals(a.getStatus())) { %>
-                                <a href="agendamentos?p=cancel&id=<%= util.Html.escape(a.getIdAgendamento()) %>" class="btn btn-sm btn-danger" onclick="return confirm('Confirmar cancelamento?')">Cancelar</a>
-                                <a href="agendamentos?p=reject&id=<%= util.Html.escape(a.getIdAgendamento()) %>" class="btn btn-sm btn-secondary" onclick="return confirm('Confirmar rejeição?')">Rejeitar</a>
+                                <form action="agendamentos" method="post" style="display: inline;" onsubmit="return confirm('Confirmar cancelamento?')">
+                                    <input type="hidden" name="p" value="cancel">
+                                    <input type="hidden" name="id" value="<%= util.Html.escape(a.getIdAgendamento()) %>">
+                                    <button type="submit" class="btn btn-sm btn-danger">Cancelar</button>
+                                </form>
+                                <form action="agendamentos" method="post" style="display: inline;" onsubmit="return confirm('Confirmar rejeição?')">
+                                    <input type="hidden" name="p" value="reject">
+                                    <input type="hidden" name="id" value="<%= util.Html.escape(a.getIdAgendamento()) %>">
+                                    <button type="submit" class="btn btn-sm btn-secondary">Rejeitar</button>
+                                </form>
                                 <a href="agendamentos?p=resched&id=<%= util.Html.escape(a.getIdAgendamento()) %>" class="btn btn-sm">Reagendar</a>
                             <% } %>
                         </td>

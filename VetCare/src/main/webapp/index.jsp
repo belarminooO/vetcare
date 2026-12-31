@@ -60,15 +60,6 @@ pageEncoding="UTF-8"%>
           >
         </div>
       </div>
-
-      <div class="card" style="margin-top: 20px">
-        <h3>Dica de Instalação</h3>
-        <p>
-          Certifique-se de que o driver MySQL (`mysql-connector-j-x.x.x.jar`)
-          está na pasta <code>WEB-INF/lib</code> para que a ligação à base de
-          dados funcione.
-        </p>
-      </div>
     </div>
   </body>
 </html>

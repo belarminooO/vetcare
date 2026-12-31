@@ -48,7 +48,7 @@
             <ul>
             <% Map<String, Integer> obesos = (Map<String, Integer>) request.getAttribute("tutoresObesos");
                if(obesos!=null) for(Map.Entry<String,Integer> e : obesos.entrySet()) { %>
-               <li><%= util.Html.escape(e.getKey()) %>: <%= util.Html.escape(e.getValue()) %> animais</li>
+               <li><%= util.Html.escape(e.getKey()) %>: <%= util.Html.escape(e.getValue()) %> <%= e.getValue() == 1 ? "animal" : "animais" %></li>
             <% } %>
             </ul>
         </div>
@@ -85,7 +85,7 @@
         <div class="card">
             <h3>Importar Perfil de Animal (XML/JSON)</h3>
             <p style="font-size: 0.9rem; color: #666;">Inserção de conteúdo para importação da ficha e do histórico clínico.</p>
-            <form action="manager" method="get">
+            <form action="manager" method="post">
                 <input type="hidden" name="p" value="import">
                 <div style="display:flex; gap:10px;">
                     <div style="flex:1;">
@@ -109,7 +109,7 @@
             <ul>
             <% Map<String, Integer> agenda = (Map<String, Integer>) request.getAttribute("agendaSemana");
                if(agenda!=null) for(Map.Entry<String,Integer> e : agenda.entrySet()) { %>
-               <li><%= util.Html.escape(e.getKey()) %>: <%= util.Html.escape(e.getValue()) %> agendamentos</li>
+               <li><%= util.Html.escape(e.getKey()) %>: <%= util.Html.escape(e.getValue()) %> <%= e.getValue() == 1 ? "agendamento" : "agendamentos" %></li>
             <% } %>
             </ul>
         </div>

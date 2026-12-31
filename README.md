@@ -47,6 +47,12 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
+<div align="center">
+  <a href="preview/demo.mp4"><img src="preview/demo.gif" alt="VetCare demo" width="800"></a>
+  <br>
+  <a href="preview/demo.mp4">Click here to watch/download the video demo »</a>
+</div>
+
 ```mermaid
 flowchart LR
     B[Browser] --> J[JSP pages]
@@ -62,7 +68,7 @@ This repository contains **VetCare**, an academic project developed from scratch
 The primary goal of this project is to design a relational database and build a complete Java web application on top of it, without an ORM.
 
 > [!NOTE]
-> The interface is in Portuguese. The database creation script is not included in this repository, so the application needs an existing VetCare database.
+> The interface is in Portuguese. The project was revised after the course: the database scripts were rebuilt from the application, and several errors and security problems were corrected. All the people and animals shown are invented.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -85,15 +91,45 @@ The primary goal of this project is to design a relational database and build a 
 
 **Clients and Animals:** people and companies, animal records, species catalogue and family tree.
 
+<div align="center">
+  <img src="preview/animals.png" alt="Animal list" width="800">
+  <br>
+  <em>Animal list</em>
+</div>
+
 **Appointments:** booking, rescheduling, cancelling and rejecting. Weekends, Portuguese public holidays and overlapping appointments are refused.
+
+<div align="center">
+  <img src="preview/appointments.png" alt="Appointments" width="800">
+  <br>
+  <em>Appointments</em>
+</div>
 
 **Clinical History:** consultations, exams, vaccines, surgeries, deworming and treatments in a single timeline.
 
+<div align="center">
+  <img src="preview/clinical-history.png" alt="Clinical history of an animal" width="800">
+  <br>
+  <em>Clinical history of an animal</em>
+</div>
+
 **Management:** staff schedules and reports about animals, clients and the coming week.
+
+<div align="center">
+  <img src="preview/dashboard.png" alt="Reports and data exchange" width="800">
+  <br>
+  <em>Reports and data exchange</em>
+</div>
+
+<div align="center">
+  <img src="preview/schedule.png" alt="Staff schedule" width="800">
+  <br>
+  <em>Staff schedule</em>
+</div>
 
 **Data Exchange:** animal records can be exported and imported in XML and JSON.
 
-**Safer Pages:** SQL values use prepared statements, and text is escaped before it is shown.
+**Safer Pages:** SQL values use prepared statements, and text is escaped before it is shown. Imported XML files cannot read files from the server, and appointments are only changed by POST requests.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -143,7 +179,7 @@ flowchart TD
 
 * JDK 21
 * Apache Tomcat 10.1 or later
-* MySQL 8 with the VetCare database
+* MySQL 8
 * Eclipse IDE for Enterprise Java
 
 ### Installation & Running Locally
@@ -153,9 +189,20 @@ flowchart TD
    git clone https://github.com/belarminooO/vetcare.git
    cd vetcare
    ```
-2. In Eclipse, import the `VetCare` folder as an existing project.
-3. Set the connection to your database in `src/main/webapp/WEB-INF/config.properties`.
-4. Add the project to a Tomcat server and start it.
+2. Create the database. This deletes an existing database called `VetCare`.
+   ```bash
+   mysql -u root -p < VetCare/sql/create-tables.sql
+   ```
+3. Add the sample data (optional)
+   ```bash
+   mysql -u root -p < VetCare/sql/sample-data.sql
+   ```
+4. Create your configuration file and write your user and password in it. The file is ignored by Git.
+   ```bash
+   cp VetCare/src/main/webapp/WEB-INF/config.properties.example VetCare/src/main/webapp/WEB-INF/config.properties
+   ```
+5. In Eclipse, import the `VetCare` folder as an existing project.
+6. Add the project to a Tomcat server and start it.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

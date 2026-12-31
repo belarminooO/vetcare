@@ -696,7 +696,7 @@ public final class DataTransfer {
         List<String[]> dataRows = new ArrayList<>();
 
         try {
-            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            DocumentBuilderFactory factory = criarFactorySegura();
             factory.setNamespaceAware(true);
             DocumentBuilder builder = factory.newDocumentBuilder();
             Document doc = builder.parse(stream);
@@ -1643,6 +1643,19 @@ public final class DataTransfer {
     }
 
     /**
+     * Cria um leitor de XML que recusa DOCTYPE. Sem isto, um ficheiro importado
+     * podia ler ficheiros do servidor através de entidades externas (XXE).
+     * 
+     * @return Fábrica configurada.
+     */
+    static DocumentBuilderFactory criarFactorySegura() throws javax.xml.parsers.ParserConfigurationException {
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        factory.setExpandEntityReferences(false);
+        return factory;
+    }
+
+    /**
      * Importa um perfil completo de animal a partir de XML.
      * 
      * @param is fluxo de dados XML
@@ -1657,7 +1670,7 @@ public final class DataTransfer {
      */
     public static String importAnimalFullProfileXml(java.io.InputStream xmlInputStream) {
         try {
-            javax.xml.parsers.DocumentBuilderFactory factory = javax.xml.parsers.DocumentBuilderFactory.newInstance();
+            javax.xml.parsers.DocumentBuilderFactory factory = criarFactorySegura();
             javax.xml.parsers.DocumentBuilder builder = factory.newDocumentBuilder();
             org.w3c.dom.Document doc = builder.parse(xmlInputStream);
 
@@ -1713,7 +1726,7 @@ public final class DataTransfer {
                 org.w3c.dom.Node node = historyList.item(i);
                 if (node.getNodeType() == org.w3c.dom.Node.ELEMENT_NODE) {
                     org.w3c.dom.Element hEl = (org.w3c.dom.Element) node;
-                    String tipo = getTagValue("tipo", hEl);
+                    String tipo = normalizarTipo(getTagValue("tipo", hEl));
                     String detalhes = getTagValue("detalhes", hEl);
                     String dataHora = getTagValue("datahora", hEl);
 
@@ -1742,8 +1755,7 @@ public final class DataTransfer {
                         re.setResultadoDetalhado(detalhes);
                         ps = re;
                     } else if (tipo.equalsIgnoreCase("ExameFisico")) {
-                        historico.ExameFisico ef = new historico.ExameFisico();
-                        ps = ef;
+                        ps = criarExameFisico(detalhes);
                     } else {
                         historico.Consulta cx = new historico.Consulta();
                         cx.setMotivo(detalhes);
@@ -1841,7 +1853,7 @@ public final class DataTransfer {
             if (historyArr != null) {
                 for (int i = 0; i < historyArr.length(); i++) {
                     org.json.JSONObject rec = historyArr.getJSONObject(i);
-                    String tipo = rec.optString("tipo");
+                    String tipo = normalizarTipo(rec.optString("tipo"));
                     String detalhes = rec.optString("detalhes");
 
                     historico.PrestacaoServico ps;
@@ -1869,8 +1881,7 @@ public final class DataTransfer {
                         re.setResultadoDetalhado(detalhes);
                         ps = re;
                     } else if (tipo.equalsIgnoreCase("ExameFisico")) {
-                        historico.ExameFisico ef = new historico.ExameFisico();
-                        ps = ef;
+                        ps = criarExameFisico(detalhes);
                     } else {
                         historico.Consulta cx = new historico.Consulta();
                         cx.setMotivo(detalhes);
@@ -1931,6 +1942,48 @@ public final class DataTransfer {
     }
 
     /**
+     * Recupera a temperatura e o peso do texto exportado ("Temp: 38.5°C, Peso:
+     * 4.20kg"). Os valores que não existirem ficam por preencher.
+     */
+    static historico.ExameFisico criarExameFisico(String detalhes) {
+        historico.ExameFisico ef = new historico.ExameFisico();
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("Temp: ([0-9.]+).*Peso: ([0-9.]+)kg").matcher(detalhes == null ? "" : detalhes);
+        if (m.find()) {
+            ef.setTemperatura(new java.math.BigDecimal(m.group(1)));
+            ef.setPeso(new java.math.BigDecimal(m.group(2)));
+        }
+        return ef;
+    }
+
+    /** Tipos de registo que a base de dados conhece. */
+    private static final String[] TIPOS = { "Consulta", "Vacinacao", "ExameFisico", "ResultadoExame", "Desparasitacao",
+            "Cirurgia", "TratamentoTerapeutico" };
+
+    /**
+     * Converte o tipo recebido ("Vacinação", "exame físico") para o nome usado na
+     * base de dados. Um tipo desconhecido é guardado como consulta.
+     * 
+     * @param tipo Tipo escrito no ficheiro.
+     * @return Tipo reconhecido pela vista do histórico.
+     */
+    static String normalizarTipo(String tipo) {
+        for (String t : TIPOS) {
+            if (semAcentos(t).equals(semAcentos(tipo)))
+                return t;
+        }
+        return "Consulta";
+    }
+
+    /** @return Texto em minúsculas, sem acentos, espaços nem a palavra "de". */
+    private static String semAcentos(String texto) {
+        if (texto == null)
+            return "";
+        return java.text.Normalizer.normalize(texto, java.text.Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "").toLowerCase().replace(" de ", "").replace(" ", "");
+    }
+
+    /**
      * Tenta resolver um ID de TipoServico válido baseado no nome do tipo.
      * Se não encontrar correspondência, devolve o primeiro disponível na BD.
      * Se a BD estiver vazia, devolve 1 (fallback).
@@ -1940,6 +1993,12 @@ public final class DataTransfer {
         List<TipoServico> servicos = AgendamentoDAO.getTiposServico();
         if (servicos == null || servicos.isEmpty()) {
             return 1;
+        }
+
+        for (TipoServico ts : servicos) {
+            if (semAcentos(ts.getNome()).equals(semAcentos(typeName))) {
+                return ts.getIdServico();
+            }
         }
 
         for (TipoServico ts : servicos) {

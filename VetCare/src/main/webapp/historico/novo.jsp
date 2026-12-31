@@ -64,6 +64,9 @@ function toggleType(val) {
         <div class="card">
             <h2>Novo Registo Clínico</h2>
 
+            <% if ("exam_numbers".equals(request.getParameter("error"))) { %>
+                <div class="badge" style="background:#f8d7da; color:#721c24; padding:10px; margin-bottom:15px; display:block;">Preencha todos os valores do exame físico com números.</div>
+            <% } %>
             <form action="historico" method="post">
                 <div style="margin-bottom:15px;">
                     <label>Tipo de Serviço:</label>

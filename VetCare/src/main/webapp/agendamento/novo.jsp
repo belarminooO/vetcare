@@ -90,7 +90,17 @@ function filterAnimals(nif) {
                 </div>
             <% } %>
 
+            <% if ("missing_date".equals(request.getParameter("error"))) { %>
+                <div class="badge" style="background:#f8d7da; color:#721c24; padding:10px; margin-bottom:15px; display:block;">Indique a data e a hora.</div>
+            <% } else if ("database".equals(request.getParameter("error"))) { %>
+                <div class="badge" style="background:#f8d7da; color:#721c24; padding:10px; margin-bottom:15px; display:block;">Não foi possível gravar a marcação.</div>
+            <% } %>
+
+            <% agendamento.Agendamento ag = (agendamento.Agendamento) request.getAttribute("agendamento"); %>
             <form action="agendamentos" method="post">
+                <% if (ag != null) { %>
+                    <input type="hidden" name="id" value="<%= util.Html.escape(ag.getIdAgendamento()) %>">
+                <% } %>
                 <div style="margin-bottom:15px;">
                     <label>Clínica:</label>
                     <select name="ClinicaID" class="form-control" required>
@@ -99,7 +109,7 @@ function filterAnimals(nif) {
                         if(clinicas != null) {
                             for(clinica.Clinica c : clinicas) {
                         %>
-                            <option value="<%= util.Html.escape(c.getIdClinica()) %>"><%= util.Html.escape(c.getLocalidade()) %> (<%= util.Html.escape(c.getMoradaCompleta()) %>)</option>
+                            <option value="<%= util.Html.escape(c.getIdClinica()) %>" <%= ag != null && c.getIdClinica().equals(ag.getClinicaId()) ? "selected" : "" %>><%= util.Html.escape(c.getLocalidade()) %> (<%= util.Html.escape(c.getMoradaCompleta()) %>)</option>
                         <% 
                             }
                         } 
@@ -109,12 +119,12 @@ function filterAnimals(nif) {
 
                 <div style="margin-bottom:15px;">
                     <label>Data e Hora:</label>
-                    <input type="datetime-local" name="DataHoraInicio" required class="form-control">
+                    <input type="datetime-local" name="DataHoraInicio" required class="form-control" value="<%= ag != null ? ag.getDataHoraInicio().toLocalDateTime().withSecond(0).withNano(0) : "" %>">
                 </div>
 
                 <div style="margin-bottom:15px;">
                     <label>Motivo:</label>
-                    <textarea name="Motivo" rows="3" style="width:100%" class="form-control" placeholder="Descreva o motivo..."></textarea>
+                    <textarea name="Motivo" rows="3" style="width:100%" class="form-control" placeholder="Descreva o motivo..."><%= ag != null && ag.getMotivo() != null ? util.Html.escape(ag.getMotivo()) : "" %></textarea>
                 </div>
 
                 <div style="margin-bottom:15px;">
@@ -151,12 +161,12 @@ function filterAnimals(nif) {
                     <select name="TipoServico" required>
                         <% List<TipoServico> tipos = (List<TipoServico>) request.getAttribute("listaTipos");
                            if(tipos!=null) for(TipoServico t : tipos) { %>
-                           <option value="<%= util.Html.escape(t.getIdServico()) %>"><%= util.Html.escape(t.getNome()) %></option>
+                           <option value="<%= util.Html.escape(t.getIdServico()) %>" <%= ag != null && t.getIdServico().equals(ag.getTipoServicoId()) ? "selected" : "" %>><%= util.Html.escape(t.getNome()) %></option>
                         <% } %>
                     </select>
                 </div>
 
-                <button type="submit" class="btn btn-primary">Agendar</button>
+                <button type="submit" class="btn btn-primary"><%= ag != null ? "Reagendar" : "Agendar" %></button>
                 <a href="agendamentos" class="btn" style="background-color: #6c757d; color: white; text-decoration: none; margin-left: 10px;">Cancelar</a>
             </form>
         </div>

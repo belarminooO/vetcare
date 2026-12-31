@@ -65,7 +65,7 @@
         <tbody>
             <% for (Map<String, Object> ag : futuros) { %>
             <tr>
-                <td><%= util.Html.escape(ag.get("DataHora")) %></td>
+                <td><%= util.Html.dataHora(ag.get("DataHora")) %></td>
                 <td><strong><%= util.Html.escape(ag.get("Servico")) %></strong></td>
                 <td><%= util.Html.escape(ag.get("Motivo") != null ? ag.get("Motivo") : "-") %></td>
             </tr>
@@ -93,8 +93,8 @@
             <% if (historia != null && !historia.isEmpty()) {
                 for (Map<String, Object> record : historia) { %>
                 <tr>
-                    <td><%= util.Html.escape(record.get("DataHora")) %></td>
-                    <td><strong><%= util.Html.escape(record.get("Tipo")) %></strong><br><small><%= util.Html.escape(record.get("TipoGenerico")) %></small></td>
+                    <td><%= util.Html.dataHora(record.get("DataHora")) %></td>
+                    <td><strong><%= util.Html.escape(record.get("TipoGenerico")) %></strong></td>
                     <td><%= util.Html.escape(record.get("Detalhes")) %></td>
                 </tr>
             <% } } else { %>

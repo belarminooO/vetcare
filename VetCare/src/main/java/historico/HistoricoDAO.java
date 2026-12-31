@@ -81,8 +81,8 @@ public class HistoricoDAO {
                 pstmt.setInt(1, idGerado);
                 pstmt.setBigDecimal(2, ef.getTemperatura());
                 pstmt.setBigDecimal(3, ef.getPeso());
-                pstmt.setInt(4, ef.getFrequenciaCardiaca());
-                pstmt.setInt(5, ef.getFrequenciaRespiratoria());
+                pstmt.setObject(4, ef.getFrequenciaCardiaca());
+                pstmt.setObject(5, ef.getFrequenciaRespiratoria());
                 pstmt.executeUpdate();
             } else if (ps instanceof ResultadoExame) {
                 ResultadoExame re = (ResultadoExame) ps;
